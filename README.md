@@ -97,20 +97,3 @@ Além de C e SQL, usamos bibliotecas para a comunicação com o navegador:
 - [Open-Meteo](https://open-meteo.com/en/docs): informações de clima do frontend.
 
 Os registros de validação estão em [QA.md](QA.md).
-
-## HTML semântico
-
-O projeto já utiliza HTML semântico: `header`, `nav`, `main` e `footer` nas
-telas principais, formulários com `label`, `fieldset` e `legend`, além de
-tabela com `caption`, `thead`, `tbody` e cabeçalhos de coluna.
-
-A revisão complementou essa estrutura com:
-- `fieldset` e `legend` para cada pergunta de Sim/Não do check-in;
-- associação do `output` do IPTD ao formulário e aos controles do cálculo;
-- `aria-current="page"` no link da página atual do menu;
-- títulos `h3` nos artigos dos históricos;
-- cabeçalhos de linha `th scope="row"` para identificar cada moradia;
-- `div` no agrupamento visual dos filtros e da tabela, sem criar uma seção
-  temática sem título.
-
-Os ajustes de CSS preservam o estilo dos grupos, históricos e tabela.
