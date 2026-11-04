@@ -4,10 +4,6 @@ O ClimaAcolhe é o nosso Projeto Integrador. A ideia é ajudar a associação a
 cadastrar moradias, registrar como as pessoas estão sentindo o calor e organizar
 os atendimentos pelo Índice de Prioridade Térmica Domiciliar (IPTD).
 
-Nesta entrega usamos como base as telas e o JavaScript que já estavam neste
-repositório. Acrescentamos um backend em C e um banco MySQL para guardar os
-dados. Organizamos o C em funções e arquivos separados para facilitar a leitura.
-
 ## O que funciona
 
 - Login da coordenação com JWT e encerramento da sessão.
