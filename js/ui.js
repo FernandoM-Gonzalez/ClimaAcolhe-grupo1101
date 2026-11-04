@@ -1,7 +1,7 @@
 (function () {
   "use strict";
   const { api } = window.ClimaAcolhe.api;
-  const { CONFIG } = window.ClimaAcolhe.config;
+  const { getAuthenticatedSession } = window.ClimaAcolhe.auth;
   const { initWeather } = window.ClimaAcolhe.weather;
 
   function elemento(tag, texto, classe) {
@@ -31,7 +31,24 @@
   }
   async function montarPagina() {
     const pagina = document.body.dataset.page;
-    let sessao = await api.getSession();
+    if (window.location.protocol === "file:") {
+      document.querySelector("main").hidden = false;
+      document.querySelectorAll("form input, form select, form textarea, form button").forEach(campo => { campo.disabled = true; });
+      notificar("Abra http://localhost:8080 com o servidor em C em execução para usar o projeto.", true);
+      const abrir = elemento("a", "Abrir o ClimaAcolhe");
+      abrir.href = "http://localhost:8080";
+      document.querySelector("#feedback").append(document.createTextNode(" "), abrir);
+      return false;
+    }
+    let sessao;
+    try {
+      sessao = await api.getSession();
+    } catch (erro) {
+      document.querySelector("main").hidden = false;
+      document.querySelectorAll("form input, form select, form textarea, form button").forEach(campo => { campo.disabled = true; });
+      notificar(erro.message || "Não foi possível verificar a sessão. Recarregue a página para tentar novamente.", true);
+      return false;
+    }
     const privada = pagina !== "login";
     if (privada && !sessao) {
       window.location.replace(`index.html?retorno=${pagina}.html`);
@@ -48,13 +65,11 @@
       });
     }
     const avisoModo = document.querySelector("#mode-notice");
-    if (avisoModo) avisoModo.textContent = CONFIG.apiMode === "demo"
-      ? "Modo de teste: os dados são salvos neste navegador."
-      : "Modo API: integração configurada para o servidor em C.";
+    if (avisoModo) avisoModo.textContent = "Servidor em C · dados salvos no MySQL.";
     initWeather();
     if (privada) {
       const checar = async function () {
-        sessao = await api.getSession();
+        sessao = getAuthenticatedSession();
         if (!sessao) window.location.replace(`index.html?retorno=${pagina}.html&expirada=1`);
       };
       window.setInterval(function () { checar().catch(erro => notificar(erro.message, true)); }, 30000);

@@ -22,7 +22,7 @@
 <nav aria-label="Navegação principal">
     <a href="inicio.html">Início</a>
     <a href="cadastro.html">Moradia</a>
-    <a href="checkin.html">Check-in</a>
+    <a href="checkin.html" aria-current="page">Check-in</a>
     <a href="painel.html">Painel</a>
     <a href="intervencao.html">Intervenção</a>
     <button type="button" id="sair">Sair</button>
@@ -31,7 +31,7 @@
 <noscript><p class="aviso">Ative o JavaScript para utilizar o ClimaAcolhe.</p></noscript>
 <main hidden>
     <div id="feedback" class="aviso" hidden tabindex="-1"></div>
-    <p>As perguntas abaixo representam os critérios do <strong>IPTD - Índice de Prioridade Térmica Domiciliar</strong>.</p><section class="aviso score-card" aria-label="Prévia do IPTD"><h2>Prévia do IPTD: <output id="score-value" aria-live="polite">—</output> / 10</h2><div id="score-priority"></div><p id="score-description" aria-live="polite"></p><progress id="score-progress" max="6" value="0" aria-label="Respostas preenchidas"></progress><small id="score-completion"></small><details><summary>Ver parcelas da pontuação</summary><dl><dt>Calor</dt><dd id="points-calor">— / 2</dd><dt>Sono</dt><dd id="points-sono">— / 2</dd><dt>Moradia</dt><dd id="points-moradia">— / 2</dd><dt>Água</dt><dd id="points-agua">— / 2</dd><dt>Pessoa sensível</dt><dd id="points-pessoas">— / 2</dd></dl><p>0 a 3: baixa; 4 a 6: média; 7 a 10: alta. O clima externo não altera o IPTD.</p></details></section><form id="checkin-form" novalidate><fieldset><legend>Relato do momento</legend><label for="codigo">Código da moradia:</label>
+    <p>As perguntas abaixo representam os critérios do <strong>IPTD - Índice de Prioridade Térmica Domiciliar</strong>.</p><section class="aviso score-card" aria-label="Prévia do IPTD"><h2>Prévia do IPTD: <output id="score-value" form="checkin-form" for="calor sono ar-sim ar-nao sombra-sim sombra-nao agua sensivel-sim sensivel-nao" aria-live="polite">—</output> / 10</h2><div id="score-priority"></div><p id="score-description" aria-live="polite"></p><progress id="score-progress" max="6" value="0" aria-label="Respostas preenchidas"></progress><small id="score-completion"></small><details><summary>Ver parcelas da pontuação</summary><dl><dt>Calor</dt><dd id="points-calor">— / 2</dd><dt>Sono</dt><dd id="points-sono">— / 2</dd><dt>Moradia</dt><dd id="points-moradia">— / 2</dd><dt>Água</dt><dd id="points-agua">— / 2</dd><dt>Pessoa sensível</dt><dd id="points-pessoas">— / 2</dd></dl><p>0 a 3: baixa; 4 a 6: média; 7 a 10: alta. O clima externo não altera o IPTD.</p></details></section><form id="checkin-form" novalidate><fieldset><legend>Relato do momento</legend><label for="codigo">Código da moradia:</label>
 <select id="codigo" name="codigo" required aria-describedby="erro-codigo"><option value="">Carregando moradias…</option></select>
 <span id="erro-codigo" class="field-error" data-error-for="codigo" aria-live="polite"></span>
 <div id="no-homes" class="aviso" hidden>Cadastre uma moradia antes de fazer o check-in. <a href="cadastro.html">Cadastrar moradia</a></div><label for="calor">Calor percebido:</label>
@@ -40,20 +40,23 @@
 <label for="sono">Sono na última noite:</label>
 <select id="sono" name="sono" required aria-describedby="erro-sono"><option value="">Selecione</option><option value="0">Sem alteração</option><option value="1">Dificuldade ou um despertar</option><option value="2">Dois ou mais despertares / não dormiu</option></select>
 <span id="erro-sono" class="field-error" data-error-for="sono" aria-live="polite"></span>
-<p><strong>Há pouca circulação de ar no cômodo mais usado?</strong></p>
+<fieldset class="grupo-opcoes"><legend>Há pouca circulação de ar no cômodo mais usado?</legend>
 <div class="opcao"><input type="radio" id="ar-sim" name="ar" value="1" required aria-describedby="erro-ar"><label for="ar-sim">Sim</label></div>
 <div class="opcao"><input type="radio" id="ar-nao" name="ar" value="0" aria-describedby="erro-ar"><label for="ar-nao">Não</label></div>
-<span id="erro-ar" class="field-error" data-error-for="ar" aria-live="polite"></span><p><strong>Falta sombra na moradia?</strong></p>
+<span id="erro-ar" class="field-error" data-error-for="ar" aria-live="polite"></span></fieldset>
+<fieldset class="grupo-opcoes"><legend>Falta sombra na moradia?</legend>
 <div class="opcao"><input type="radio" id="sombra-sim" name="sombra" value="1" required aria-describedby="erro-sombra"><label for="sombra-sim">Sim</label></div>
 <div class="opcao"><input type="radio" id="sombra-nao" name="sombra" value="0" aria-describedby="erro-sombra"><label for="sombra-nao">Não</label></div>
-<span id="erro-sombra" class="field-error" data-error-for="sombra" aria-live="polite"></span><label for="agua">Água para beber:</label>
+<span id="erro-sombra" class="field-error" data-error-for="sombra" aria-live="polite"></span></fieldset>
+<label for="agua">Água para beber:</label>
 <select id="agua" name="agua" required aria-describedby="erro-agua"><option value="">Selecione</option><option value="0">Disponível e sem falta nas últimas 24h</option><option value="1">Disponível agora, mas faltou nas últimas 24h</option><option value="2">Indisponível no momento</option></select>
 <span id="erro-agua" class="field-error" data-error-for="agua" aria-live="polite"></span>
-<p><strong>Há criança, idoso ou pessoa mais sensível ao calor na moradia?</strong></p>
+<fieldset class="grupo-opcoes"><legend>Há criança, idoso ou pessoa mais sensível ao calor na moradia?</legend>
 <div class="opcao"><input type="radio" id="sensivel-sim" name="sensivel" value="1" required aria-describedby="erro-sensivel"><label for="sensivel-sim">Sim</label></div>
 <div class="opcao"><input type="radio" id="sensivel-nao" name="sensivel" value="0" aria-describedby="erro-sensivel"><label for="sensivel-nao">Não</label></div>
-<span id="erro-sensivel" class="field-error" data-error-for="sensivel" aria-live="polite"></span></fieldset><button type="submit">Salvar check-in</button></form><a class="botao" href="painel.html">Ver painel</a>
+<span id="erro-sensivel" class="field-error" data-error-for="sensivel" aria-live="polite"></span></fieldset>
+</fieldset><button type="submit">Salvar check-in</button></form><a class="botao" href="painel.html">Ver painel</a>
 </main>
-<footer><small>ClimaAcolhe - Grupo 1101 - 3ª entrega</small></footer>
+<footer><small>ClimaAcolhe - Grupo 1101 - Entrega final</small></footer>
 </body>
 </html>

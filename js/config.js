@@ -1,22 +1,12 @@
 (function () {
-"use strict";
-window.ClimaAcolhe = window.ClimaAcolhe || {};
-
-// Troque apiMode para 'api' quando o servidor em C estiver disponível.
-const CONFIG = {
-  apiMode: "demo",
-  apiBaseUrl: "http://localhost:8080/api/v1",
-  requestTimeoutMs: 10000,
-  // O futuro servidor em C acessará o MySQL. O navegador conversa só com a API.
-  // Credenciais do banco deverão existir apenas no servidor, nunca neste arquivo.
-  databaseEngine: "mysql",
-};
-
-// Credenciais fictícias para apresentar a entrega 3. Não usar em produção.
-const DEMO_CREDENTIALS = {
-  email: "coordenador@climaacolhe.org",
-  senha: "Clima123!",
-};
-
-window.ClimaAcolhe.config = { CONFIG, DEMO_CREDENTIALS };
+  "use strict";
+  window.ClimaAcolhe = window.ClimaAcolhe || {};
+  // O C serve as páginas e a API na mesma origem; somente ele acessa o MySQL.
+  const CONFIG = { apiMode: "api", apiBaseUrl: "/api/v1", requestTimeoutMs: 10000 };
+  // Conta de exemplo cadastrada pelo banco.sql, para apresentar o projeto.
+  const DEMO_CREDENTIALS = {
+    email: "coordenador@climaacolhe.org",
+    senha: "Clima123!",
+  };
+  window.ClimaAcolhe.config = { CONFIG, DEMO_CREDENTIALS };
 })();

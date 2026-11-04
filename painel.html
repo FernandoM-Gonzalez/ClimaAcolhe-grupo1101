@@ -23,7 +23,7 @@
     <a href="inicio.html">Início</a>
     <a href="cadastro.html">Moradia</a>
     <a href="checkin.html">Check-in</a>
-    <a href="painel.html">Painel</a>
+    <a href="painel.html" aria-current="page">Painel</a>
     <a href="intervencao.html">Intervenção</a>
     <button type="button" id="sair">Sair</button>
 </nav>
@@ -33,10 +33,10 @@
     <div id="feedback" class="aviso" hidden tabindex="-1"></div>
     <h2>Pedidos de apoio</h2><p>Casos abertos são ordenados pela maior prioridade. Empates seguem a abertura mais antiga.</p>
 <section class="caixa"><h2>Resumo</h2><p>Moradias: <strong id="stat-total">0</strong> | Alta em aberto: <strong id="stat-high">0</strong> | Em atendimento: <strong id="stat-progress">0</strong> | Concluídos: <strong id="stat-done">0</strong></p></section>
-<section class="dashboard-card"><fieldset><legend>Filtros</legend><label for="search">Moradia ou bairro:</label><input type="search" id="search" placeholder="Ex.: MOR-001"><label for="filter-priority">Prioridade:</label><select id="filter-priority"><option value="">Todas</option><option>Alta</option><option>Média</option><option>Baixa</option><option>Sem check-in</option></select><label for="filter-status">Situação:</label><select id="filter-status"><option value="">Todas</option><option>Pendente</option><option>Em atendimento</option><option>Concluído</option></select></fieldset>
-<p id="results-count" aria-live="polite"></p><div class="table-wrap"><table><caption>Último check-in de cada moradia</caption><thead><tr><th scope="col">Moradia / bairro</th><th scope="col">IPTD</th><th scope="col">Prioridade</th><th scope="col">Situação</th><th scope="col">Último check-in</th><th scope="col">Ações</th></tr></thead><tbody id="queue-body"></tbody></table></div><div class="aviso" id="queue-empty" hidden><p id="queue-empty-text"></p><a href="cadastro.html">Cadastrar moradia</a></div></section>
-<div class="aviso" id="demo-tools"><p>Para testar com os casos fictícios do protótipo:</p><button type="button" id="load-examples">Carregar exemplos</button></div><a class="botao" href="intervencao.html">Registrar intervenção</a>
+<div class="dashboard-card"><fieldset><legend>Filtros</legend><label for="search">Moradia ou bairro:</label><input type="search" id="search" placeholder="Ex.: MOR-001"><label for="filter-priority">Prioridade:</label><select id="filter-priority"><option value="">Todas</option><option>Alta</option><option>Média</option><option>Baixa</option><option>Sem check-in</option></select><label for="filter-status">Situação:</label><select id="filter-status"><option value="">Todas</option><option>Pendente</option><option>Em atendimento</option><option>Concluído</option></select></fieldset>
+<p id="results-count" aria-live="polite"></p><div class="table-wrap"><table><caption>Último check-in de cada moradia</caption><thead><tr><th scope="col">Moradia / bairro</th><th scope="col">IPTD</th><th scope="col">Prioridade</th><th scope="col">Situação</th><th scope="col">Último check-in</th><th scope="col">Ações</th></tr></thead><tbody id="queue-body"></tbody></table></div><div class="aviso" id="queue-empty" hidden><p id="queue-empty-text"></p><a href="cadastro.html">Cadastrar moradia</a></div></div>
+<a class="botao" href="intervencao.html">Registrar intervenção</a>
 </main>
-<footer><small>ClimaAcolhe - Grupo 1101 - 3ª entrega</small></footer>
+<footer><small>ClimaAcolhe - Grupo 1101 - Entrega final</small></footer>
 </body>
 </html>

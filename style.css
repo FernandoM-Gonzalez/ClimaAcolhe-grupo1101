@@ -150,6 +150,16 @@ input[type="radio"], input[type="checkbox"] {
     margin: 0;
 }
 
+.grupo-opcoes {
+    border: 0;
+    padding: 0;
+    margin-top: 16px;
+}
+
+.grupo-opcoes legend {
+    padding: 0;
+}
+
 button, .botao {
     display: block;
     width: 100%;
@@ -185,6 +195,11 @@ th, td {
 
 th {
     background-color: #e4eee7;
+}
+
+tbody th {
+    background-color: transparent;
+    font-weight: normal;
 }
 
 .alta {
@@ -277,8 +292,9 @@ nav button { margin: 0; padding: 10px 6px; background: transparent; color: #204b
 form > fieldset + fieldset { margin-top: 12px; }
 form + .caixa { margin-top: 18px; }
 .table-wrap { max-width: 100%; overflow-x: auto; }
-.table-action, td small { display: block; }
+.table-action, td small, tbody th small { display: block; }
 .history-item { border-top: 1px solid #bbb; padding: 12px 0; }
+.history-item h3 { display: inline; margin: 0; color: inherit; font-size: 1rem; }
 .history-item p { white-space: pre-wrap; }
 .score-card { position: sticky; top: 0; z-index: 2; }
 .score-card h2 { margin: 0 0 4px; font-size: 1.1rem; }

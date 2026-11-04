@@ -1,7 +1,7 @@
 (function () {
 "use strict";
 const { api } = window.ClimaAcolhe.api;
-const { CONFIG, DEMO_CREDENTIALS } = window.ClimaAcolhe.config;
+const { DEMO_CREDENTIALS } = window.ClimaAcolhe.config;
 const { calcularIPTD } = window.ClimaAcolhe.iptd;
 const { montarFila } = window.ClimaAcolhe.painel;
 const { regras, validarFormulario, dataLocal } = window.ClimaAcolhe.validation;
@@ -67,7 +67,6 @@ async function iniciarLogin() {
   });
   $("#demo-email").textContent = DEMO_CREDENTIALS.email;
   $("#demo-password").textContent = DEMO_CREDENTIALS.senha;
-  $(".demo-account").hidden = CONFIG.apiMode !== "demo";
   $("#fill-demo").addEventListener("click", () => {
     form.elements.email.value = DEMO_CREDENTIALS.email;
     form.elements.senha.value = DEMO_CREDENTIALS.senha;
@@ -297,7 +296,7 @@ function detalheCaso(caso) {
     const item = elemento("article", undefined, "history-item");
     item.append(
       elemento(
-        "strong",
+        "h3",
         `${formatarData(checkin.createdAt, true)} · ${checkin.total} pontos · ${checkin.prioridade}`,
       ),
     );
@@ -332,7 +331,8 @@ async function iniciarPainel() {
     tbody.replaceChildren();
     for (const caso of filtrada) {
       const tr = elemento("tr");
-      const casa = elemento("td");
+      const casa = elemento("th");
+      casa.scope = "row";
       casa.append(
         elemento("strong", caso.codigo),
         elemento("small", caso.bairro),
@@ -371,7 +371,7 @@ async function iniciarPainel() {
     $("#queue-empty").hidden = Boolean(filtrada.length);
     $("#queue-empty-text").textContent = fila.length
       ? "Nenhum caso corresponde aos filtros escolhidos."
-      : "Cadastre a primeira moradia ou carregue os exemplos da apresentação.";
+      : "Cadastre a primeira moradia para começar o acompanhamento.";
   }
   async function atualizar() {
     const [casas, checkins, acoes] = await Promise.all([
@@ -394,21 +394,6 @@ async function iniciarPainel() {
   }
   for (const seletor of ["#search", "#filter-priority", "#filter-status"])
     $(seletor).addEventListener("input", renderizar);
-  $("#demo-tools").hidden = CONFIG.apiMode !== "demo";
-  $("#load-examples").addEventListener("click", async (event) => {
-    event.target.disabled = true;
-    try {
-      await api.loadDemoData();
-      await atualizar();
-      notificar(
-        "Exemplos fictícios disponíveis. Códigos já cadastrados foram preservados.",
-      );
-    } catch (erro) {
-      tratarErro(erro);
-    } finally {
-      event.target.disabled = false;
-    }
-  });
   await atualizar();
 }
 async function iniciarIntervencao() {
@@ -448,7 +433,7 @@ async function iniciarIntervencao() {
       const artigo = elemento("article", undefined, "history-item");
       const cabecalho = elemento("div");
       cabecalho.append(
-        elemento("strong", `${formatarData(acao.data)} · ${acao.codigo}`),
+        elemento("h3", `${formatarData(acao.data)} · ${acao.codigo}`),
         elemento("span", acao.situacao, "badge neutra"),
       );
       artigo.append(

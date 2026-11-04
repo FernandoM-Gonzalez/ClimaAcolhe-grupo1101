@@ -1,0 +1,7 @@
+/climaacolhe
+*.o
+*.exe
+*.log
+.env
+.env.*
+__pycache__/

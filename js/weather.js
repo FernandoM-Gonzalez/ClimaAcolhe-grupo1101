@@ -2,7 +2,7 @@
   "use strict";
 /*
  * Clima informativo: Open-Meteo (uso acadêmico, sem chave).
- * Referências e decisões: ../docs/API-CLIMA.md.
+ * Referência da API: https://open-meteo.com/en/docs (também no README).
  * Este módulo não participa do cálculo do IPTD.
  */
 
