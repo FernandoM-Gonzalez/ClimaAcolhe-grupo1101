@@ -478,6 +478,13 @@ async function iniciarIntervencao() {
   });
 }
 async function iniciar() {
+  let paginaPronta = false;
+  // Impede o envio padrao antes de os dados e eventos do formulario carregarem.
+  document.querySelectorAll("form").forEach((form) => {
+    form.addEventListener("submit", (event) => {
+      if (!paginaPronta) event.preventDefault();
+    }, true);
+  });
   if (!(await montarPagina())) return;
   const inicializadores = {
     login: iniciarLogin,
@@ -487,7 +494,12 @@ async function iniciar() {
     intervencao: iniciarIntervencao,
   };
   await inicializadores[document.body.dataset.page]?.();
+  paginaPronta = true;
 }
-iniciar().catch((erro) => tratarErro(erro));
+iniciar().catch((erro) => {
+  document.querySelectorAll("form input, form select, form textarea, form button")
+    .forEach((campo) => { campo.disabled = true; });
+  tratarErro(erro);
+});
 
 })();
